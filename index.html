@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erstprüfung Dorfladen – IET LF 5 · BS1 Bayreuth</title>
+<script src="https://bs1-et.github.io/BS1-Schaltseite/frei.js" data-standard="gesperrt"></script>
+<style>
+:root{--schule:#1565c0;--schule-hell:#e3f2fd;--gruen:#2e7d32;--orange:#b84d00;--rot:#c62828;--ink:#1c2329;--grau:#56616c;--linie:#d3d9df;--hell:#f5f6f7;--blech:#dfe3e6}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:#eceff1;line-height:1.5}
+a{color:var(--schule)}
+header{background:var(--schule);color:#fff;padding:12px 24px 74px}
+header .in,.schrank,main,footer{max-width:1080px;margin:0 auto}
+header nav a{color:#fff;font-weight:700;text-decoration:none;margin-right:16px;font-size:14px}
+header h1{font-size:28px;line-height:1.15;margin:12px 0 2px}
+header p{margin:0;opacity:.95}
+.schrank{margin-top:-58px;background:var(--blech);border:1px solid #b9c1c8;border-radius:10px;padding:14px 16px 12px;box-shadow:0 3px 14px rgba(0,0,0,.14)}
+.schild{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:center;font-size:14px;color:var(--ink);margin-bottom:10px}
+.lampe{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.lampe i{width:18px;height:18px;border-radius:50%;background:#90989f;border:2px solid #5f6a73}
+.lampe.an i{background:#43a047;box-shadow:0 0 10px #66bb6a}
+.schiene{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:linear-gradient(#aab2b9 0 0) center/100% 26px no-repeat}
+.ls{font:inherit;cursor:pointer;background:#fbfbfa;border:1px solid #a9b1b8;border-radius:5px;padding:8px 6px 9px;text-align:center;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:5px;min-height:158px}
+.ls b{font-size:16px}
+.ls .k{font-size:13px;line-height:1.2;min-height:32px;display:flex;align-items:center}
+.ls small{font-size:12px;color:var(--grau)}
+.hebel{width:34px;height:52px;background:#c4cacf;border-radius:4px;position:relative;border:1px solid #98a1a8}
+.hebel::after{content:"";position:absolute;left:3px;right:3px;height:22px;bottom:3px;background:#263238;border-radius:3px;transition:bottom .25s}
+.ls.ein .hebel::after{bottom:25px;background:var(--gruen)}
+.ls.sel{outline:4px solid var(--schule);outline-offset:-1px;background:var(--schule-hell)}
+.ls:focus-visible{outline:4px solid #ffb300}
+main{background:#fff;margin-top:14px;border-radius:10px;border:1px solid var(--linie);padding:22px 26px}
+main h2{margin:0 0 4px;font-size:25px;line-height:1.2}
+.meta{color:var(--grau);font-size:15px;margin:0 0 12px}
+.meta b{color:var(--ink)}
+.zitat{border-left:5px solid var(--schule);padding:4px 0 4px 14px;margin:12px 0 18px;font-size:18px;max-width:70ch}
+.sp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px}
+h3{font-size:17px;margin:0 0 8px}h3.w{margin-top:20px}
+ol.leit{margin:0;padding-left:22px}ol.leit li{margin:6px 0}ol.leit em{font-style:normal;font-weight:700;color:var(--schule);margin-right:4px}
+.mat{list-style:none;margin:0;padding:0;border-top:1px solid var(--linie)}
+.mat li{border-bottom:1px solid var(--linie)}
+.mat a{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;text-decoration:none;font-weight:600;color:var(--ink)}
+.mat a:hover{background:var(--schule-hell)}
+.mat a span:last-child{color:var(--schule);font-size:14px;font-weight:700;white-space:nowrap}
+.mat a.test{background:#fff8e1}.mat .gut{color:var(--gruen)!important}.mat .offen{color:var(--orange)!important}
+.werkbank{background:var(--hell);border:1px solid var(--linie);border-radius:10px;padding:16px}
+.werkbank p{margin:0 0 10px}.werkbank small{color:var(--grau);font-size:13px;display:block;margin-top:10px}
+.kn{font:inherit;font-size:15px;font-weight:600;border:2px solid var(--schule);background:#fff;color:var(--schule);border-radius:8px;padding:7px 12px;cursor:pointer;margin:0 6px 6px 0}
+.kn[aria-pressed=true]{background:var(--schule);color:#fff}.kn:disabled{opacity:.45;cursor:default}
+.anz{font-variant-numeric:tabular-nums;background:#24303a;color:#e8f5e9;border-radius:8px;padding:12px 14px;margin:10px 0;min-height:76px}
+.anz b{display:block;font-size:26px;line-height:1.2}
+.anz.rot b{color:#ff9e93}.anz.gelb b{color:#ffd54f}
+.schritt{display:flex;gap:8px;align-items:center;margin:4px 0}.schritt i{font-style:normal;font-weight:800;color:var(--schule);min-width:20px}
+.linie{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;margin:12px 0}
+.linie button{font:inherit;font-size:13px;font-weight:700;padding:14px 0;border:2px solid var(--schule);background:#fff;color:var(--schule);border-radius:6px;cursor:pointer;min-width:0}
+.linie .gut{background:#e8f5e9;border-color:var(--gruen);color:var(--gruen)}.linie .schl{background:#ffebee;border-color:var(--rot);color:var(--rot)}
+.strecken{display:flex;flex-wrap:wrap;gap:4px}
+label.c{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--linie);cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--schule)}
+.warn{border:2px solid var(--rot);border-radius:8px;padding:10px 12px;margin-top:16px}
+.fussnote{color:var(--grau);font-size:14px;border-top:1px solid var(--linie);margin-top:20px;padding-top:10px}
+.lehrer{display:none;background:#fff8e1;padding:8px 24px;font-size:14px}body.l1 .lehrer{display:block}
+footer{padding:14px 26px 30px;font-size:13px;color:var(--grau)}
+@media(max-width:760px){header{padding:12px 16px 70px}header h1{font-size:23px}.schrank,main{border-radius:0;border-left:0;border-right:0}.schrank{padding:12px 8px}.schiene{grid-template-columns:repeat(3,1fr);background:none}.ls{min-height:0}.hebel{height:40px}.hebel::after{height:16px}.ls.ein .hebel::after{bottom:20px}.sp{grid-template-columns:1fr;gap:22px}main{padding:18px 14px}}
+@media(prefers-reduced-motion:reduce){.hebel::after{transition:none}}
+</style>
+</head>
+<body>
+<div class="lehrer">👩‍🏫 <b>Lehrermodus</b> ist an. Ob die Klasse die Mappe sieht, stellst du auf der Schaltseite ein. Ausschalten mit <code>?L0</code> an der Adresse.</div>
+<header><div class="in">
+<nav><a href="https://bs1-et.github.io/EEG11/">🏠 EEG 11</a><a href="https://bs1-et.github.io/EEG11/#iet">⚡ IET</a><a href="https://bs1-et.github.io/BS1-Methoden/" target="_blank" rel="noopener">📘 Methoden</a></nav>
+<h1>Erstprüfung im Dorfladen Weidenbrunn</h1><p>IET · Lernfeld 5 · Auftrag 2702-031 · Elektro Lindgrün GmbH</p></div></header>
+<section class="schrank" aria-label="Lernsituationen">
+<div class="schild"><span id="stand"></span><span class="lampe" id="lampe"><i></i><span></span></span></div>
+<div class="schiene" id="schiene"></div></section>
+<main id="panel"></main>
+<footer>Betrieb, Laden, Personen und Messwerte sind frei erfunden. Bitte gib in Tests nur deinen Vornamen ein. Alle Ergebnisse bleiben in deinem Browser. Du kannst genauso gut mit den Blättern auf Papier arbeiten. Erstellt für die Staatliche Berufsschule I Bayreuth.</footer>
+<script>
+const M='https://bs1-et.github.io/BS1-Methoden/#';
+const LS=[
+ {kurz:'Auftrag',titel:'Am Samstag ist Eröffnung',zitat:'Meisterin Oppel: „Ohne vollständiges Protokoll wird nichts eingeschaltet.“',
+  leit:[['Lesen','Lies Mail, Anlagendaten und Stromkreisliste.'],['Einschätzen','Mach den Eingangscheck, online oder auf Papier. Er schlägt dir einen Weg vor.'],['Sammeln','Lege eine Prüfmappe an. Jede Lernsituation liefert ein Teil dazu.']],
+  mat:[['Leitsituation','010_PR_Leitsituation_26'],['Eingangscheck auf Papier','012_PR_Eingangscheck_26'],['Hilfekarten','090_PR_Hilfekarten_26'],['Punktmatrix','091_PR_Punktmatrix_26']],test:['Eingangscheck online','012_PR_Eingangscheck_26'],sim:'mappe'},
+ {nr:1,ustd:3,kurz:'Besichtigen',titel:'Mit den Augen prüfen',prod:'Prüfplan und Besichtigungsprotokoll',zitat:'„Bevor ihr ein Messgerät auspackt, geht ihr mit offenen Augen durch den Laden.“',
+  leit:[['Informieren','Welche Teile hat eine Erstprüfung?'],['Planen','In welcher Reihenfolge prüft ihr, und warum genau so?'],['Durchführen','Welche Mängel siehst du auf den Bildkarten?'],['Entscheiden','Was darf eingeschaltet werden und was nicht?']],
+  mat:[['Infoblatt 1','020_PR_Infoblatt1_26'],['Arbeitsblatt 1','021_PR_Arbeitsblatt1_26'],['Bildkarten vom Rundgang','013_PR_Bildkarten_26']],m:[['Teamarbeit','teamarbeit']],test:['Test 1','026_PR_Test1_26'],lf:'Station „Prüfen planen und besichtigen“',sim:'folge'},
+ {nr:2,ustd:4,kurz:'Ohne Netz',titel:'Ohne Netz messen',prod:'Prüfprotokoll Teil 1',zitat:'„Jetzt will ich Zahlen sehen.“',
+  leit:[['Planen','Welchen Wert erwartest du, bevor du misst?'],['Durchführen','Wie bereitest du die Anlage auf die Isolationsmessung vor?'],['Überprüfen','Welcher Wert passt nicht zur Erwartung?'],['Schlussfolgern','Warum reicht es nicht, nur den Grenzwert einzuhalten?']],
+  mat:[['Infoblatt 2','030_PR_Infoblatt2_26'],['Arbeitsblatt 2','031_PR_Arbeitsblatt2_26'],['Prüfprotokoll','014_PR_Pruefprotokoll_26']],m:[['Teamarbeit','teamarbeit']],test:['Test 2','036_PR_Test2_26'],lf:'Stationen „Schutzleiter messen“ und „Isolation messen“',sim:'iso',warn:'Bei der Isolationsmessung liegen <b>500 V</b> an den Messspitzen. Während der Messung berührt niemand die Anlage.'},
+ {nr:3,ustd:4,kurz:'Mit Netz',titel:'Mit Netz messen',prod:'Prüfprotokoll Teil 2 und Freigabe',zitat:'„Jetzt dürft ihr einschalten, aber mit Köpfchen.“',
+  leit:[['Planen','Wie groß darf die Schleifenimpedanz an jedem Stromkreis sein?'],['Durchführen','Wie arbeitest du sicher, wenn die Anlage unter Spannung steht?'],['Überprüfen','Was sagen Schleifenimpedanz, RCD-Werte und Drehfeld zusammen aus?'],['Entscheiden','Welche Stromkreise gibst du frei?']],
+  mat:[['Infoblatt 3','040_PR_Infoblatt3_26'],['Arbeitsblatt 3','041_PR_Arbeitsblatt3_26'],['Prüfprotokoll','014_PR_Pruefprotokoll_26']],m:[['Teamarbeit','teamarbeit']],test:['Test 3','046_PR_Test3_26'],lf:'Station „Mit Netzspannung messen“',sim:'rcd',warn:'<b>Netzspannung 230/400 V an den ETS-Boards!</b> Nur in der Schule und nur mit Freigabe der Lehrkraft. Umgesteckt wird nur im ausgeschalteten Zustand.'},
+ {nr:4,ustd:3,kurz:'Fehlersuche',titel:'Fehler gefunden',prod:'Mängelliste und Übergabe an die Kundin',zitat:'„Zahlen habt ihr genug. Jetzt will ich die Ursachen wissen.“',
+  leit:[['Analysieren','Welche Ursache passt zu welchem Messwert?'],['Durchführen','Wie findest du den Fehlerort mit möglichst wenigen Messungen?'],['Überprüfen','Welche Prüfungen wiederholst du nach der Reparatur?'],['Übergeben','Wie erklärst du Frau Heublein das Ergebnis ohne Fachwörter?']],
+  mat:[['Infoblatt 4','050_PR_Infoblatt4_26'],['Arbeitsblatt 4','051_PR_Arbeitsblatt4_26'],['Prüfprotokoll, neues Blatt','014_PR_Pruefprotokoll_26']],m:[['Teamarbeit','teamarbeit'],['Feedback geben','feedback']],test:['Test 4','056_PR_Test4_26'],lf:'Station „Mit Netzspannung messen“, Urteil-Trainer',sim:'halb',warn:'<b>Netzspannung 230/400 V an den ETS-Boards!</b> Nur in der Schule und nur mit Freigabe der Lehrkraft. Reparaturen nur spannungsfrei.'},
+ {nr:5,ustd:2,kurz:'Geräte',titel:'Der Wasserkocher aus der Teeküche',prod:'Geräteprotokoll und Beratung',zitat:'Frau Heublein: „Ein bisschen Klebeband ist dran, aber alles geht noch.“',
+  leit:[['Informieren','Welche Schutzklasse hat das Gerät, und welche Grenzwerte gelten?'],['Durchführen','In welcher Reihenfolge prüfst du?'],['Entscheiden','Welche Geräte dürfen in den Laden?'],['Schlussfolgern','Wie sagst du der Kundin, dass du ein Gerät sperrst?']],
+  mat:[['Infoblatt 5','060_PR_Infoblatt5_26'],['Arbeitsblatt 5','061_PR_Arbeitsblatt5_26'],['Geräteprotokoll','015_PR_Geraeteprotokoll_26'],['Punktmatrix','091_PR_Punktmatrix_26']],m:[['Selbstreflexion','selbstreflexion']],test:['Test 5','066_PR_Test5_26'],lf:'Station „Geräte prüfen“',sim:'mappe'}
+];
+function lies(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function setze(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function erg(id){try{return JSON.parse(lies('pr-test-'+id)||'null')}catch(e){return null}}
+const ok=l=>{const e=erg(l.test[1]);return !!(e&&(l.nr?e.best>=80:true))};
+let LEHRER=false;try{LEHRER=localStorage.getItem('bs1-lehrer')==='1'}catch(e){}
+document.body.classList.toggle('l1',LEHRER||/[?&]L1\b/.test(location.search));
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],komma=(x,n)=>x.toFixed(n).replace('.',',');
+let sel=Math.min(5,Math.max(0,parseInt(lies('pr-schritt')||'0',10)||0));
+function nav(){
+ $('#schiene').innerHTML=LS.map((l,i)=>`<button type="button" class="ls ${i===sel?'sel ':''}${ok(l)?'ein':''}" data-i="${i}" ${i===sel?'aria-current="step"':''}><b>${l.nr?'LS '+l.nr:'Start'}</b><span class="hebel" aria-hidden="true"></span><span class="k">${l.kurz}</span><small>${ok(l)?(l.nr?'bestanden ✓':'erledigt ✓'):l.ustd?l.ustd+' UStd.':'Auftrag lesen'}</small></button>`).join('');
+ $$('.ls').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;setze('pr-schritt',sel);nav();panel()});
+ const n=LS.slice(1).filter(ok).length;$('#stand').textContent=`${n} von 5 Tests bestanden. Mit jedem bestandenen Test geht ein Schalter hoch.`;
+ $('#lampe').classList.toggle('an',n===5);$('#lampe span').textContent=n===5?'Bereit für die Eröffnung':'Noch keine Freigabe';
+}
+function panel(){const l=LS[sel],e=erg(l.test[1]);
+ const pdf=([t,f])=>`<li><a href="pdf/${f}.pdf" target="_blank" rel="noopener"><span>${t}</span><span>PDF</span></a></li>`;
+ $('#panel').innerHTML=`<h2>${l.nr?'LS '+l.nr+': ':''}${l.titel}</h2>${l.prod?`<p class="meta">${l.ustd} UStd. · In deine Prüfmappe kommt: <b>${l.prod}</b></p>`:''}
+ <p class="zitat">${l.zitat}</p><div class="sp"><div><h3>${l.nr?'Leitfragen':'So startest du'}</h3><ol class="leit">${l.leit.map(([a,b])=>`<li><em>${a}:</em>${b}</li>`).join('')}</ol>
+ <h3 class="w">Material</h3><ul class="mat">${l.mat.map(pdf).join('')}${l.nr?pdf(['Hilfekarten','090_PR_Hilfekarten_26']):''}${(l.m||[]).map(([t,a])=>`<li><a href="${M+a}" target="_blank" rel="noopener"><span>${t}</span><span>Methode</span></a></li>`).join('')}
+ <li><a class="test" href="tests/${l.test[1]}.html"><span>${l.test[0]}</span><span class="${e?(e.best>=80||!l.nr?'gut':'offen'):''}">${e?'bestes Ergebnis '+e.best+' %':'starten'}</span></a></li></ul>${l.warn?`<div class="warn">${l.warn}</div>`:''}</div><div class="werkbank" id="sim"></div></div>
+ <p class="fussnote">${l.nr?`Zum Üben: <a href="https://bs1-et.github.io/EEG11-IET-Lernfit/">Lernfit IET</a>, Thema 6, ${l.lf}, sobald es freigeschaltet ist. Den Test kannst du beliebig oft wiederholen, bestanden ist er ab 80 %.`:'Alle Lernsituationen sind offen. Sie bauen aufeinander auf, fang am besten mit LS 1 an.'}</p>`;
+ SIM[l.sim]($('#sim'));}
+const misch=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const SIM={
+ mappe(s){const T=['Prüfplan und Besichtigungsprotokoll (LS 1)','Prüfprotokoll Teil 1, ohne Netz (LS 2)','Prüfprotokoll Teil 2, mit Netz (LS 3)','Mängelliste mit Nachprüfung (LS 4)','Geräteprotokoll (LS 5)','Punktmatrix ausgefüllt'];let h=[];try{h=JSON.parse(lies('pr-mappe')||'[]')}catch(e){}if(!Array.isArray(h))h=[];
+  s.innerHTML=`<h3>Was ist schon in deiner Prüfmappe?</h3>${T.map((t,i)=>`<label class="c"><input type="checkbox" value="${i}" ${h.includes(i)?'checked':''}><span>${t}</span></label>`).join('')}<div class="anz" aria-live="polite"></div>`;
+  const z=()=>{h=$$('input:checked',s).map(x=>+x.value);setze('pr-mappe',JSON.stringify(h));$('.anz',s).innerHTML=`<b>${h.length} von ${T.length}</b>${h.length===T.length?'Vollständig. So kann Meisterin Oppel unterschreiben.':'Teile liegen in der Mappe.'}`};$$('input',s).forEach(x=>x.onchange=z);z()},
+ folge(s){const S=[['Sichtprüfung des Geräts','Defekte Leitung? Dann ist hier schon Schluss.'],['Schutzleiter messen','Ohne guten Schutzleiter darf kein Gehäuse unter Spannung kommen.'],['Isolation messen','Hier zeigt sich, ob beim Einschalten etwas passieren kann.'],['Schutzleiterstrom messen','Jetzt liegt Netzspannung an. Vorher musste alles andere stimmen.'],['Funktion erproben','Erst wenn alle Werte passen.'],['Protokoll und Plakette','Nur bestandene Geräte bekommen eine Plakette.']];
+  s.innerHTML=`<h3>Ausprobieren: Reihenfolge an einer Bohrmaschine</h3><p>Dasselbe Prinzip gilt bei Geräten: Tippe die Schritte in der richtigen Reihenfolge an. Die Bohrmaschine hat ein Metallgehäuse und einen Schutzleiter.</p><div class="f"></div><div class="anz" aria-live="polite"><b>Schritt 1</b>Womit fängst du an?</div><div class="w"></div>`;
+  let n=0;const W=$('.w',s),A=$('.anz',s);misch(S.map((_,i)=>i)).forEach(i=>{const b=document.createElement('button');b.className='kn';b.textContent=S[i][0];b.onclick=()=>{if(i===n){n++;b.disabled=true;$('.f',s).insertAdjacentHTML('beforeend',`<div class="schritt"><i>${n}</i>${S[i][0]}</div>`);A.className='anz';A.innerHTML=`<b>${n===S.length?'Geschafft':'Richtig'}</b>${S[i][1]}`}else{A.className='anz gelb';A.innerHTML='<b>Noch nicht</b>Was muss vorher sicher sein?'}};W.append(b)})},
+ iso(s){let f=Math.random()*5|0,an=[1,1,1,1,1],n=0;const gut=[820,640,910,700,560],bad=.31;
+  s.innerHTML=`<h3>Ausprobieren: Welcher Stromkreis hat den Fehler?</h3><p>Der ganze Verteiler zeigt einen schlechten Isolationswert. Schalte Stromkreise ab und miss neu. Wie wenige Messungen brauchst du?</p><div class="k"></div><button class="kn m">Messen (500 V)</button><div class="anz" aria-live="polite"><b>bereit</b>0 Messungen</div><p>Der Fehler liegt in:</p><div class="t"></div><small>Übungsverteiler, nicht der im Dorfladen. Tipp: Schalte gleich die Hälfte ab.</small>`;
+  const A=$('.anz',s);const zk=()=>{$('.k',s).innerHTML=an.map((x,i)=>`<button class="kn" data-i="${i}" aria-pressed="${!!x}">Kreis ${i+1} ${x?'ein':'aus'}</button>`).join('');$$('.k .kn',s).forEach(b=>b.onclick=()=>{an[b.dataset.i]^=1;A.className='anz';A.innerHTML=`<b>– – –</b>Neu messen. ${n} Messungen`;zk()})};
+  $('.m',s).onclick=()=>{n++;let g=1/2000;an.forEach((x,i)=>{if(x)g+=1/(i===f?bad:gut[i])});const r=1/g;A.className='anz '+(r<1?'rot':'');A.innerHTML=`<b>${r>=500?'> 500 MΩ':r>=10?Math.round(r)+' MΩ':komma(r,2)+' MΩ'}</b>${r<1?'Unter 1 MΩ, nicht bestanden.':'In Ordnung, der Fehler ist gerade abgeschaltet.'} ${n} Messung${n>1?'en':''}`};
+  $('.t',s).innerHTML=an.map((_,i)=>`<button class="kn" data-i="${i}">Kreis ${i+1}</button>`).join('');$$('.t .kn',s).forEach(b=>b.onclick=()=>{const r=+b.dataset.i===f;A.className='anz '+(r?'':'gelb');A.innerHTML=r?`<b>Gefunden: Kreis ${f+1}</b>${n} Messung${n===1?'':'en'}. ${n===0?'Das war geraten.':n<=3?'Sehr geschickt halbiert.':'Es geht auch mit drei.'} <button class="kn neu">Neuer Fehler</button>`:'<b>Nicht dieser</b>Miss noch einmal.';if(r)$('.neu',s).onclick=()=>SIM.iso(s)});zk()},
+ rcd(s){const G=[['Tiefkühltruhe',3],['Kassendrucker',2],['Heizplatte',3],['Kühltheke',3],['LED-Lichtleiste',1]];
+  s.innerHTML=`<h3>Ausprobieren: Warum löst der RCD so früh aus?</h3><p>Ein gesunder RCD mit 30 mA löst hier bei 23 mA aus. Stecke Geräte ein und schau, was der Tester anzeigt.</p>${G.map(([g,i],k)=>`<label class="c"><input type="checkbox" value="${k}"><span>${g} einstecken (Ableitstrom ${i} mA)</span></label>`).join('')}<div class="anz" aria-live="polite"></div><small>Vereinfacht: Die Ströme werden einfach addiert. Probiere es erst nach Arbeitsblatt 3 aus.</small>`;
+  const z=()=>{const a=$$('input:checked',s).reduce((x,c)=>x+G[+c.value][1],0),r=23-a,A=$('.anz',s);A.className='anz '+(r<=15?'gelb':'');A.innerHTML=`<b>Tester: ${r} mA</b>${a?`${a} mA fließen schon über die Geräte ab. `:'Ohne Geräte misst du nur den RCD. '}${r<=15?'Das sieht nach einem defekten RCD aus, ist aber keiner.':'Der Wert liegt zwischen 15 und 30 mA.'}`};$$('input',s).forEach(x=>x.onchange=z);z()},
+ halb(s){const N=9,f=1+(Math.random()*(N-1)|0);let n=0,g=.3;const Z=[...Array(N)].map((_,i)=>{g+=.05+Math.random()*.03;return g+(i>=f?1.6:0)}),name=i=>i===0?'V':i===N-1?'S':'D'+i;
+  s.innerHTML=`<h3>Ausprobieren: Den Fehlerort halbieren</h3><p>Vom Verteiler V führt die Leitung über sieben Dosen zur Steckdose S. An der Steckdose ist die Schleifenimpedanz viel zu groß. Miss an so wenigen Punkten wie möglich.</p><div class="linie">${Z.map((_,i)=>`<button data-i="${i}">${name(i)}</button>`).join('')}</div><div class="anz" aria-live="polite"><b>bereit</b>0 Messungen</div><p>Der Fehler liegt zwischen:</p><div class="strecken">${Z.slice(1).map((_,i)=>`<button class="kn" data-i="${i+1}">${name(i)}–${name(i+1)}</button>`).join('')}</div>`;
+  const A=$('.anz',s);$$('.linie button',s).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(!b.className){n++;b.className=i>=f?'schl':'gut'}A.className='anz '+(i>=f?'rot':'');A.innerHTML=`<b>${name(i)}: ${komma(Z[i],2)} Ω</b>${n} Messung${n>1?'en':''}`});
+  $$('.strecken .kn',s).forEach(b=>b.onclick=()=>{const r=+b.dataset.i===f;A.className='anz '+(r?'':'gelb');A.innerHTML=r?`<b>Gefunden</b>${n} Messung${n===1?'':'en'}. ${n===0?'Das war geraten.':n<=3?'Besser geht es kaum.':'Mit Halbieren schaffst du es in drei.'} <button class="kn neu">Neuer Fehler</button>`:'<b>Nicht hier</b>Wo springt der Wert?';if(r)$('.neu',s).onclick=()=>SIM.halb(s)})}
+};
+nav();panel();
+</script>
+</body>
+</html>
